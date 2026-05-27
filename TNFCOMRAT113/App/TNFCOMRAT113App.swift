@@ -12,12 +12,13 @@ import SwiftData
 struct TNFCOMRAT113App: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            ScheduledEvent.self,
+            ProtectedBlock.self,
+            JarItem.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
+        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            return try ModelContainer(for: schema, configurations: [config])
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
@@ -25,7 +26,7 @@ struct TNFCOMRAT113App: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TimelineScreen()
         }
         .modelContainer(sharedModelContainer)
     }
