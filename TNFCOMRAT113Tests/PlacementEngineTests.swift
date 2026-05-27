@@ -1,6 +1,7 @@
 import Testing
 @testable import TNFCOMRAT113
 
+@MainActor
 struct PlacementEngineTests {
 
     private var buf: Double { Double(Scheduling.transitionBufferMin) / 60.0 }

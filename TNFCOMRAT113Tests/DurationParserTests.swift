@@ -1,6 +1,7 @@
 import Testing
 @testable import TNFCOMRAT113
 
+@MainActor
 struct DurationParserTests {
 
     @Test func parseMinutesShortForm() {

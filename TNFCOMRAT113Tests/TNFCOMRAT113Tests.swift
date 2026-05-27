@@ -8,6 +8,7 @@
 import Testing
 @testable import TNFCOMRAT113
 
+@MainActor
 struct TNFCOMRAT113Tests {
 
     @Test func example() async throws {

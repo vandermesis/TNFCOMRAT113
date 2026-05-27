@@ -14,10 +14,18 @@ enum TaskClassifier {
 
     static func classify(_ text: String) -> Classification {
         let lower = text.lowercased()
-        for rule in rules where rule.keywords.contains(where: { lower.contains($0) }) {
+        for rule in rules where rule.keywords.contains(where: { keywordMatches($0, in: lower) }) {
             return rule.result
         }
         return fallback
+    }
+
+    private static func keywordMatches(_ keyword: String, in text: String) -> Bool {
+        let escaped = NSRegularExpression.escapedPattern(for: keyword)
+        let pattern = #"(?<![A-Za-z0-9])"# + escaped + #"(?![A-Za-z0-9])"#
+        let range = NSRange(text.startIndex..., in: text)
+        return (try? NSRegularExpression(pattern: pattern))
+            .flatMap { $0.firstMatch(in: text, range: range) } != nil
     }
 
     // MARK: - Keyword rules (first match wins)
