@@ -12,12 +12,16 @@ struct TimelineScreen: View {
 }
 
 // Inner view owns the day-scoped @Query predicate, rebuilt when selectedDate changes.
-// Keeping it separate lets the predicate push date filtering down to SQLite.
+// Also holds the ProtectedBlock query and the Quick Add sheet state.
 private struct TimelineContent: View {
     @Bindable var viewModel: TimelineViewModel
     let jarItems: [JarItem]
 
     @Query private var events: [ScheduledEvent]
+    @Query private var protectedBlocks: [ProtectedBlock]
+
+    @Environment(\.modelContext) private var modelContext
+    @State private var showQuickAdd = false
 
     init(viewModel: TimelineViewModel, jarItems: [JarItem]) {
         self.viewModel = viewModel
@@ -37,6 +41,7 @@ private struct TimelineContent: View {
             DayStackView(
                 events: viewModel.timelineEvents(from: events),
                 date: viewModel.selectedDate,
+                onCaptureTap: { showQuickAdd = true },
                 onJarTap: viewModel.toggleJar
             )
             .ignoresSafeArea(edges: .bottom)
@@ -44,6 +49,16 @@ private struct TimelineContent: View {
             GravityCloudSheet(state: $viewModel.jarState, items: jarItems)
         }
         .ignoresSafeArea(edges: .bottom)
+        .sheet(isPresented: $showQuickAdd) {
+            QuickAddSheet(
+                events: events,
+                protectedBlocks: protectedBlocks,
+                date: viewModel.selectedDate,
+                nowHour: viewModel.nowHour
+            )
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
+        }
     }
 }
 

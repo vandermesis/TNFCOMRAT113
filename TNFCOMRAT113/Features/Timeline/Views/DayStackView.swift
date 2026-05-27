@@ -3,9 +3,10 @@ import SwiftUI
 // Assembles the full day-stack canvas: hour rail, ghost suggestions, event tiles, NOW line.
 // Parent provides fixed height via GeometryReader; no internal scrolling.
 struct DayStackView: View {
-    let events:   [TimelineEvent]
-    let date:     Date
-    var onJarTap: (() -> Void)? = nil
+    let events:       [TimelineEvent]
+    let date:         Date
+    var onCaptureTap: (() -> Void)? = nil
+    var onJarTap:     (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -41,7 +42,7 @@ struct DayStackView: View {
             }
 
             // Capture bar pinned at bottom
-            CaptureBarView(onJarTap: onJarTap)
+            CaptureBarView(onCaptureTap: onCaptureTap, onJarTap: onJarTap)
                 .padding(.horizontal, 16)
                 .padding(.bottom, 12)
                 .padding(.top, 8)

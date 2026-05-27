@@ -10,10 +10,10 @@ enum DebugSeedData {
         let mc     = try! ModelContainer(for: schema, configurations: [config])
         let ctx    = mc.mainContext
 
-        // Insert today's events
-        for e in todayEvents { ctx.insert(e) }
-        // Insert jar items
-        for j in jarItems    { ctx.insert(j) }
+        // Insert today's events, protected blocks, jar items
+        for e in todayEvents      { ctx.insert(e) }
+        for blk in protectedBlocks { ctx.insert(blk) }
+        for jar in jarItems        { ctx.insert(jar) }
 
         return mc
     }()
@@ -45,6 +45,13 @@ enum DebugSeedData {
                        iconName: "figure.walk",         hueName: .sage,  kind: .recovery),
         ScheduledEvent(title: "Wind down",        startTime: today(h: 22, m:  0), durationMinutes: 60,
                        iconName: "moon.fill",           hueName: .plum,  kind: .protected_),
+    ] }
+
+    private static var protectedBlocks: [ProtectedBlock] { [
+        // Sleep: 23:00 → 07:00 (midnight-spanning, 8h). Projects [22:00–23:00] + [06:00–07:00].
+        ProtectedBlock(type: .sleep,    title: "Sleep",    startMinuteOfDay: 23 * 60, durationMinutes: 8 * 60),
+        // Recovery: 13:00 → 13:30
+        ProtectedBlock(type: .recovery, title: "Wind-down buffer", startMinuteOfDay: 13 * 60, durationMinutes: 30),
     ] }
 
     private static var jarItems: [JarItem] { [

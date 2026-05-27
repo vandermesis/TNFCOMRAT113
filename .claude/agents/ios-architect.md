@@ -1,7 +1,7 @@
 ---
 name: ios-architect
 description: iOS architecture expert for system design and patterns
-model: claude-opus-4-5-20250929
+model: claude-opus-4-7
 tools: Read, Grep, Glob
 ---
 

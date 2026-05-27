@@ -3,26 +3,33 @@ import SwiftUI
 // Bottom quick-capture bar. Always accessible from the timeline.
 // Tapping the jar icon (trailing) opens the Gravity Cloud sheet.
 struct CaptureBarView: View {
+    var onCaptureTap: (() -> Void)? = nil
     var onJarTap: (() -> Void)? = nil
     var hint = "Add to timeline…"
 
     var body: some View {
         HStack(spacing: 10) {
-            // Amber plus button
-            Circle()
-                .fill(T.amber)
-                .frame(width: 32, height: 32)
-                .overlay {
-                    Image(systemName: "plus")
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(.white)
-                }
+            // Amber plus button + hint text — tapping either opens Quick Add
+            Button {
+                onCaptureTap?()
+            } label: {
+                HStack(spacing: 10) {
+                    Circle()
+                        .fill(T.amber)
+                        .frame(width: 32, height: 32)
+                        .overlay {
+                            Image(systemName: "plus")
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundStyle(.white)
+                        }
 
-            // Hint text
-            Text(hint)
-                .font(T.font(.body, size: 16, weight: .medium))
-                .foregroundStyle(T.ink2)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(hint)
+                        .font(T.font(.body, size: 16, weight: .medium))
+                        .foregroundStyle(T.ink2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .accessibilityLabel("Add to timeline")
 
             // Mic icon
             Image(systemName: "mic.fill")
