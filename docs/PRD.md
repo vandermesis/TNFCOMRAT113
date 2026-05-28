@@ -29,12 +29,14 @@ Existing apps assume executive function the user may not have. This app assumes 
 ## Target Users
 
 **Primary — Adults with ADHD**
+
 - Experience time blindness and task initiation difficulty
 - Lose track of "Now" during the day
 - Over-schedule and then crash when plans break
 - Need momentum-preserving tools when reality diverges from the plan
 
 **Secondary — Autistic Adults**
+
 - Need predictable structure and protected downtime to prevent burnout
 - May struggle with interoception (forgetting to eat, sleep, or recover)
 - Benefit from reduced information density and sensory calm
@@ -67,11 +69,13 @@ Existing apps assume executive function the user may not have. This app assumes 
 **Description**: The primary screen. A scrollable full-day view with a live "Now" indicator line. Makes "where am I in my day" instantly visible without cognitive effort.
 
 **User Stories**:
+
 - As a user with ADHD, I want to see exactly where I am in my day at a glance, so I don't lose track of time.
 - As a user, I want to see what's coming next without having to scroll or think.
 - As an autistic user, I want protected blocks (sleep, meals) to be clearly visible so I know they're safe.
 
 **Acceptance Criteria**:
+
 - [ ] Current time indicator line updates every minute
 - [ ] App opens with the timeline scrolled to show current time with ~1 hour of past context above
 - [ ] "Now" block (current or next event) is visually distinct from future events
@@ -82,6 +86,7 @@ Existing apps assume executive function the user may not have. This app assumes 
 - [ ] Reduce Motion is respected — no auto-scrolling animations when enabled
 
 **Technical Requirements**:
+
 - SwiftData fetch of daily events, sorted by start time
 - Live clock via `TimelineView` or `Timer`
 - Scroll position management via `ScrollViewReader`
@@ -94,11 +99,13 @@ Existing apps assume executive function the user may not have. This app assumes 
 **Description**: A persistent toolbar input for rapid event capture. The user types raw text; the app places the event automatically. Eliminates the "paralysis of choice" when facing a blank schedule.
 
 **User Stories**:
+
 - As a user with ADHD, I want to capture a task instantly without deciding when it happens, so the thought isn't lost.
 - As a user, I want the app to find the right time slot so I don't have to think about it.
 - As a user, I want the app to suggest an icon and color so I don't have to choose.
 
 **Smart Placement Algorithm**:
+
 1. Parse raw input for duration hints (e.g., "30min", "1h", "quick")
 2. Default duration if none found: 30 minutes
 3. Try to place at current time
@@ -108,6 +115,7 @@ Existing apps assume executive function the user may not have. This app assumes 
 7. If no slot available today → offer "Schedule for tomorrow" or "Save for Later"
 
 **Acceptance Criteria**:
+
 - [ ] Quick Add toolbar is always accessible from Timeline view (one tap)
 - [ ] Placement completes within 1 second of user confirmation
 - [ ] SF Symbol auto-suggested from task text (keyword matching)
@@ -123,11 +131,13 @@ Existing apps assume executive function the user may not have. This app assumes 
 **Description**: A brain dump capture zone. Ideas, tasks, and thoughts that don't need immediate scheduling are stored here as a visual "cloud." No time pressure, no decisions required.
 
 **User Stories**:
+
 - As a user with ADHD, I want to dump a thought instantly so my brain can let go of it.
 - As a user, I want a "parking lot" for tasks that I'll schedule when I'm ready.
 - As a user, I want to convert a Save for Later item to a real event without re-typing it.
 
 **Acceptance Criteria**:
+
 - [ ] Save for Later opens as an action sheet over the Timeline view
 - [ ] Adding an item requires ≤ 3 taps from anywhere in the app
 - [ ] Items displayed as a visual cloud layout (not a rigid list)
@@ -143,21 +153,25 @@ Existing apps assume executive function the user may not have. This app assumes 
 **Description**: When the current task runs past its scheduled end time, the app gently detects this and offers to shift subsequent events forward. Prevents the "shame spiral" when a rigid plan breaks.
 
 **User Stories**:
+
 - As a user with ADHD, I want the app to adjust my schedule when I run over, so I don't feel like I've failed and abandon the rest of the day.
 - As a user, I want a flexible schedule that flows around real life rather than breaking.
 
 **Detection Logic**:
+
 - Monitor: current time vs. scheduled end time of active (current) event
 - Threshold: 5 minutes past end time without the event being marked complete
 - Prompt appears as a non-blocking gentle banner
 
 **Cascade Shift Rules**:
+
 - Shift all subsequent events forward by the overrun delta
 - Skip over protected blocks (events shift past them, not into them)
 - If shifting would compress an event below its minimum duration: alert user for manual resolution
 - Never delete or lose an event — preserve all data
 
 **Acceptance Criteria**:
+
 - [ ] Overrun detected within 5 minutes of scheduled end time
 - [ ] Prompt language is non-punitive (no "late", "behind", "failed")
 - [ ] One-tap cascade shift available in the prompt
@@ -173,16 +187,19 @@ Existing apps assume executive function the user may not have. This app assumes 
 **Description**: System-defined anchors for essential self-care that the scheduling engine never violates. Protects sleep, meals, and recovery from being eroded by task scheduling.
 
 **Built-in Protected Block Types**:
+
 - Sleep
 - Breakfast / Lunch / Dinner
 - Recovery / Downtime
 - (User can define custom protected blocks)
 
 **User Stories**:
+
 - As an autistic user, I want sleep and meals to be non-negotiable anchors that no task can overwrite.
 - As a user who forgets to eat, I want the app to guarantee meal times are always visible and protected.
 
 **Acceptance Criteria**:
+
 - [ ] Protected blocks visible on Timeline as distinct, non-editable zones
 - [ ] Smart Placement never places events inside a protected block
 - [ ] Cascade shift never pushes tasks into protected blocks
@@ -207,10 +224,12 @@ Existing apps assume executive function the user may not have. This app assumes 
 | `.overload` | Caring warning | "You've hit your focus limit. New tasks are going to Save for Later." |
 
 **User Stories**:
+
 - As a user with ADHD, I want gentle, supportive feedback that doesn't trigger shame when I'm struggling.
 - As an autistic user, I want predictable, calm communication — no surprises, no urgency.
 
 **Acceptance Criteria**:
+
 - [ ] Guide tips appear as non-blocking banners (never modal alerts)
 - [ ] Maximum 2 guide tips surfaced per active session
 - [ ] Tips can be dismissed with one tap
@@ -226,15 +245,18 @@ Existing apps assume executive function the user may not have. This app assumes 
 **Description**: A lightweight daily cognitive load indicator with a configurable cap on Focus items. Prevents over-scheduling by gently redirecting excess items to Save for Later.
 
 **Key Concepts**:
+
 - **Focus Item**: Any event that requires active cognitive effort (excludes protected blocks and passive events)
 - **Daily Cap**: User-defined maximum Focus items per day (default: 4)
 - **Simplified Mode**: Reduces visual density to essentials when user feels overwhelmed
 
 **User Stories**:
+
 - As a user with ADHD, I want the app to stop me from over-scheduling, since I always think I can do more than I can.
 - As a user feeling overwhelmed, I want to switch to a simpler view that shows less.
 
 **Acceptance Criteria**:
+
 - [ ] Focus item cap configurable in settings (range: 1–8, default: 4)
 - [ ] Budget indicator visible on Timeline (soft progress indicator, not a harsh counter)
 - [ ] When cap reached: Quick Add redirects to Save for Later with non-punitive explanation
@@ -248,6 +270,7 @@ Existing apps assume executive function the user may not have. This app assumes 
 ## Non-Functional Requirements
 
 ### Performance
+
 - Cold launch: < 2 seconds
 - Warm launch: < 0.5 seconds
 - Timeline scroll: 60fps (120fps on ProMotion displays)
@@ -255,6 +278,7 @@ Existing apps assume executive function the user may not have. This app assumes 
 - Overrun detection latency: < 5 minutes
 
 ### Accessibility
+
 - Full VoiceOver support with meaningful accessibility labels
 - Dynamic Type: all text scales, no clipping or truncation
 - High Contrast Mode: all tint tokens remain distinguishable
@@ -264,18 +288,21 @@ Existing apps assume executive function the user may not have. This app assumes 
 - No flashing animations or high-intensity motion under any setting
 
 ### Sensory Design
+
 - No sounds by default
 - No badge notifications (use in-app Gentle Guide instead)
 - Color palette: calming, desaturated defaults; avoid harsh reds except for genuine errors
 - Animation duration: < 300ms, ease-in-out curves
 
 ### Data & Privacy
+
 - All scheduling data local + CloudKit — no external servers
 - No third-party analytics SDKs
 - No data sold or shared
 - CloudKit private database only (never public)
 
 ### Localization
+
 - English for v1
 - RTL layout support built in from the start (do not retrofit later)
 

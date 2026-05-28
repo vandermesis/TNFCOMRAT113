@@ -1,7 +1,7 @@
 ---
 name: swift-reviewer
 description: Code reviewer for Swift/SwiftUI code quality
-model: claude-sonnet-4-5-20250929
+model: claude-sonnet-4-7
 tools: Read, Grep
 ---
 
