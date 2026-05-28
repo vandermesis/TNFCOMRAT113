@@ -14,9 +14,9 @@ struct DayMetrics: Sendable {
     var hourMarks: [Int] { Array(Int(dayStart)..<Int(dayEnd)) }
 
     // Horizontal rails
-    let hourLabelX: CGFloat = 10  // left edge of hour label column
-    let railX:      CGFloat = 70  // spine / dot centre
-    let tileLeft:   CGFloat = 96  // event tile left edge
+    let hourLabelX: CGFloat = 4   // left edge of hour label column
+    let railX:      CGFloat = 58  // spine / dot centre
+    let tileLeft:   CGFloat = 86  // event tile left edge
     var tileRight:  CGFloat { size.width - 20 } // 20pt right margin
     var tileWidth:  CGFloat { tileRight - tileLeft }
     let tileGap:    CGFloat = 8

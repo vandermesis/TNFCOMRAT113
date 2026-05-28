@@ -27,9 +27,6 @@ struct DayStackView: View {
                 ZStack(alignment: .topLeading) {
                     TimelineBackdropView(metrics: metrics)
 
-                    // Hour rail — bottom layer
-                    HourRailView(metrics: metrics)
-
                     // Ghost suggestions — behind event tiles
                     ForEach(ghostPlacements) { placement in
                         GhostSuggestionView(
@@ -39,6 +36,9 @@ struct DayStackView: View {
                             tileHeight: placement.height
                         )
                     }
+
+                    // Hour rail and calibration lines sit above transparent hints, below real events.
+                    HourRailView(metrics: metrics)
 
                     // Event tiles
                     ForEach(eventPlacements) { placement in
