@@ -263,9 +263,7 @@ struct QuickAddSheet: View {
     }
 
     private func formattedHour(_ hour: Double) -> String {
-        let hrs = Int(hour)
-        let min = Int((hour - Double(hrs)) * 60)
-        return String(format: "%02d:%02d", hrs, min)
+        DayMetrics.hourMinuteLabel(for: hour)
     }
 
     private func durationLabel(_ minutes: Int) -> String {

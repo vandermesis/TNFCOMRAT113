@@ -29,7 +29,7 @@ struct HourRailView: View {
                     .position(x: metrics.railX, y: y)
 
                 // Label
-                Text(String(format: "%02d", h))
+                Text(DayMetrics.hourMinuteLabel(for: Double(h)))
                     .font(T.font(size: 12, weight: .bold))
                     .foregroundStyle(isEven ? T.ink2 : T.ink3)
                     .frame(width: metrics.railX - metrics.hourLabelX - 6, alignment: .trailing)
@@ -37,7 +37,7 @@ struct HourRailView: View {
                         x: metrics.hourLabelX + (metrics.railX - metrics.hourLabelX - 6) / 2,
                         y: y
                     )
-                    .accessibilityLabel("\(h):00")
+                    .accessibilityLabel(DayMetrics.hourMinuteLabel(for: Double(h)))
             }
         }
         .frame(width: metrics.size.width, height: metrics.size.height)

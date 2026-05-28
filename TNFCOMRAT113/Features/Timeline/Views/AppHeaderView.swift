@@ -15,13 +15,17 @@ struct AppHeaderView: View {
             // Compass icon card
             ZStack {
                 RoundedRectangle(cornerRadius: 14)
-                    .fill(T.card)
-                    .shadow(color: T.ink.opacity(0.04), radius: 6, y: 2)
+                    .fill(T.card.opacity(0.62))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(.white.opacity(0.62), lineWidth: 1)
+                    )
                 Image(systemName: "location.north.fill")
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(T.amber)
             }
             .frame(width: 44, height: 44)
+            .glassEffect(.regular.tint(T.amber.opacity(0.16)), in: .rect(cornerRadius: 14))
 
             // Title + subtitle
             VStack(alignment: .leading, spacing: 2) {
@@ -42,6 +46,14 @@ struct AppHeaderView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
+        .background {
+            LinearGradient(
+                colors: [T.paper.opacity(0.96), T.paper.opacity(0.72), T.paper.opacity(0)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea(edges: .top)
+        }
     }
 }
 
@@ -69,10 +81,10 @@ private struct DayPickerPill: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(T.card)
+        .background(T.card.opacity(0.58))
         .clipShape(Capsule())
-        .overlay(Capsule().stroke(T.hairline, lineWidth: 1))
-        .shadow(color: T.ink.opacity(0.05), radius: 4, y: 2)
+        .overlay(Capsule().stroke(.white.opacity(0.64), lineWidth: 1))
+        .glassEffect(.regular.interactive(), in: .capsule)
         .accessibilityLabel("Day picker: \(label)")
     }
 }

@@ -17,4 +17,10 @@ struct TNFCOMRAT113Tests {
         // https://developer.apple.com/documentation/testing
     }
 
+    @Test func hourMinuteLabelUsesFixedWidthTime() {
+        #expect(DayMetrics.hourMinuteLabel(for: 0) == "00:00")
+        #expect(DayMetrics.hourMinuteLabel(for: 9.5) == "09:30")
+        #expect(DayMetrics.hourMinuteLabel(for: 23.75) == "23:45")
+    }
+
 }

@@ -32,9 +32,7 @@ struct NowLineView: View {
     }
 
     private var accessibilityLabel: String {
-        let h = Int(nowHour)
-        let m = Int((nowHour - Double(h)) * 60)
-        return String(format: "Current time: %02d:%02d", h, m)
+        "Current time: \(DayMetrics.hourMinuteLabel(for: nowHour))"
     }
 }
 

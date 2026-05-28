@@ -15,7 +15,7 @@ struct CaptureBarView: View {
             } label: {
                 HStack(spacing: 10) {
                     Circle()
-                        .fill(T.amber)
+                        .fill(T.amber.gradient)
                         .frame(width: 32, height: 32)
                         .overlay {
                             Image(systemName: "plus")
@@ -55,9 +55,10 @@ struct CaptureBarView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(T.card)
+        .background(T.card.opacity(0.54))
         .clipShape(Capsule())
-        .overlay(Capsule().stroke(T.hairline, lineWidth: 1))
-        .shadow(color: T.ink.opacity(0.07), radius: 8, y: 6)
+        .overlay(Capsule().stroke(.white.opacity(0.72), lineWidth: 1))
+        .glassEffect(.regular.tint(T.amber.opacity(0.10)).interactive(), in: .capsule)
+        .shadow(color: T.ink.opacity(0.12), radius: 18, y: 10)
     }
 }

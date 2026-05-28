@@ -6,16 +6,16 @@ import SwiftUI
 struct GhostSuggestionView: View {
     let gap:     TimeGap
     let metrics: DayMetrics
+    let tileTop: CGFloat
+    let tileHeight: CGFloat
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var hue:      EventHue { suggestion.hue.colors }
-    private var tileY:    CGFloat  { metrics.y(for: gap.startHour) }
-    private var tileH:    CGFloat  { max(0, metrics.y(for: gap.endHour) - tileY - 4) }
-    private var iconSize: CGFloat  { min(20, tileH * 0.5) }
+    private var iconSize: CGFloat  { min(20, tileHeight * 0.5) }
 
     var body: some View {
-        guard tileH >= 22 else { return AnyView(EmptyView()) }
+        guard tileHeight >= metrics.minimumSecondaryTileHeight else { return AnyView(EmptyView()) }
         return AnyView(content)
     }
 
@@ -31,7 +31,7 @@ struct GhostSuggestionView: View {
                     .foregroundStyle(hue.ink)
                     .kerning(0.6)
 
-                if tileH >= 40 {
+                if tileHeight >= 40 {
                     Text("try · \(suggestion.label)")
                         .font(T.font(size: 11, weight: .bold))
                         .foregroundStyle(T.ink2)
@@ -42,19 +42,29 @@ struct GhostSuggestionView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 12)
-        .frame(width: metrics.tileWidth - 4, height: tileH)
+        .frame(width: metrics.tileWidth - 4, height: tileHeight)
         .background {
             RoundedRectangle(cornerRadius: 12)
-                .stroke(hue.mid, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                .stroke(hue.mid.opacity(0.42), style: StrokeStyle(lineWidth: 1.2, dash: [6, 5]))
                 .background(
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(hue.soft.opacity(0.5))
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    hue.soft.opacity(0.10),
+                                    hue.soft.opacity(tileHeight > 120 ? 0.20 : 0.28),
+                                    hue.soft.opacity(0.08)
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
                 )
         }
-        .opacity(0.85)
+        .opacity(0.78)
         .position(
             x: metrics.tileLeft + 2 + (metrics.tileWidth - 4) / 2,
-            y: tileY + 2 + tileH / 2
+            y: tileTop + tileHeight / 2
         )
         .accessibilityHidden(true)
     }

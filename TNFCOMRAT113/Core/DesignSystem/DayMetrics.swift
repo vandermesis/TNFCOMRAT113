@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 
 // Geometry constants for the Day Stack timeline.
 // The whole day (00:00–23:59) fits in a fixed-height view — no scrolling.
@@ -13,11 +14,13 @@ struct DayMetrics: Sendable {
     var hourMarks: [Int] { Array(Int(dayStart)..<Int(dayEnd)) }
 
     // Horizontal rails
-    let hourLabelX: CGFloat = 14  // right edge of hour label column
-    let railX:      CGFloat = 62  // spine / dot centre
-    let tileLeft:   CGFloat = 88  // event tile left edge
-    var tileRight:  CGFloat { size.width - 28 } // 28pt right margin
+    let hourLabelX: CGFloat = 10  // left edge of hour label column
+    let railX:      CGFloat = 70  // spine / dot centre
+    let tileLeft:   CGFloat = 96  // event tile left edge
+    var tileRight:  CGFloat { size.width - 20 } // 20pt right margin
     var tileWidth:  CGFloat { tileRight - tileLeft }
+    let tileGap:    CGFloat = 8
+    let minimumSecondaryTileHeight: CGFloat = 22
 
     // Vertical: pxPerHour fills the available height exactly
     var pxPerHour: CGFloat { size.height / CGFloat(totalHours) }
@@ -27,13 +30,21 @@ struct DayMetrics: Sendable {
         CGFloat(hour - dayStart) * pxPerHour
     }
 
-    // Height of an event tile (min 36pt to stay tappable at small durations)
+    // Height of an event tile, leaving visual air between adjacent slots.
     func tileHeight(forHours hours: Double) -> CGFloat {
-        max(36, CGFloat(hours) * pxPerHour - 4)
+        max(32, CGFloat(hours) * pxPerHour - tileGap)
     }
 
     // Fractional hours from a Calendar-components hour/minute pair
     static func fractionalHour(hour: Int, minute: Int) -> Double {
         Double(hour) + Double(minute) / 60.0
+    }
+
+    // Display fractional hours as fixed-width 24-hour time, e.g. 9.5 -> 09:30.
+    static func hourMinuteLabel(for hour: Double) -> String {
+        let totalMinutes = Int((hour * 60).rounded())
+        let hours = totalMinutes / 60
+        let minutes = totalMinutes % 60
+        return String(format: "%02d:%02d", hours, minutes)
     }
 }
