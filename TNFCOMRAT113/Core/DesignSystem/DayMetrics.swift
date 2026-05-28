@@ -1,15 +1,16 @@
 import CoreGraphics
 
 // Geometry constants for the Day Stack timeline.
-// The whole day (06:00–23:00) fits in a fixed-height view — no scrolling.
+// The whole day (00:00–23:59) fits in a fixed-height view — no scrolling.
 // All values adapt to the actual screen height via pxPerHour.
 struct DayMetrics: Sendable {
     let size: CGSize
 
     // Day bounds
-    let dayStart: Double = 6   // 06:00
-    let dayEnd:   Double = 23  // 23:00
-    var totalHours: Double { dayEnd - dayStart } // 17h
+    let dayStart: Double = Scheduling.dayStart
+    let dayEnd:   Double = Scheduling.dayEnd
+    var totalHours: Double { dayEnd - dayStart } // 24h
+    var hourMarks: [Int] { Array(Int(dayStart)..<Int(dayEnd)) }
 
     // Horizontal rails
     let hourLabelX: CGFloat = 14  // right edge of hour label column

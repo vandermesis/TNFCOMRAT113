@@ -98,9 +98,19 @@ struct PlacementEngineTests {
         }
     }
 
-    @Test func noFitWhenNowIsPastDayEnd() {
+    @Test func placesBeforeMidnightWhenEnoughTimeRemains() {
         let result = PlacementEngine.place(
             PlacementRequest(durationMin: 30, kind: .focus, fromHour: 23.5),
+            busy: [],
+            focusCount: 0,
+            focusCap: Scheduling.defaultFocusCap
+        )
+        #expect(result == .placed(startHour: 23.5, durationMin: 30))
+    }
+
+    @Test func noFitWhenNowIsAtDayEnd() {
+        let result = PlacementEngine.place(
+            PlacementRequest(durationMin: 30, kind: .focus, fromHour: Scheduling.dayEnd),
             busy: [],
             focusCount: 0,
             focusCap: Scheduling.defaultFocusCap
@@ -114,10 +124,10 @@ struct PlacementEngineTests {
 
     @Test func bufferClampsToDay() {
         // Event right at dayEnd — padded interval should not exceed dayEnd
-        let busy = [BusyInterval(start: 22.5, end: Scheduling.dayEnd,
+        let busy = [BusyInterval(start: 23.5, end: Scheduling.dayEnd,
                                  isProtected: false, title: "Late event")]
-        // With buf=10min, padded = [22.33, 23.17] → clamped = [22.33, 23.0]
-        // Free gap = [6.0, 22.33]. fromHour=8, dur=0.5 → placed at 8.0
+        // With buf=10min, padded = [23.33, 24.17] → clamped = [23.33, 24.0]
+        // Free gap = [0.0, 23.33]. fromHour=8, dur=0.5 → placed at 8.0
         let result = PlacementEngine.place(
             PlacementRequest(durationMin: 30, kind: .focus, fromHour: 8.0),
             busy: busy,

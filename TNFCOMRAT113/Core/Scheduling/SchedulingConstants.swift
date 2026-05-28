@@ -6,6 +6,6 @@ enum Scheduling {
     static let defaultDurationMin = 30
     static let transitionBufferMin = 10    // applied on both sides of every busy interval
     static let defaultFocusCap = 4         // max Focus events per day
-    static let dayStart: Double = 6        // 06:00
-    static let dayEnd:   Double = 23       // 23:00
+    static let dayStart: Double = 0        // 00:00
+    static let dayEnd:   Double = 24       // exclusive 24:00, displayed as through 23:59
 }

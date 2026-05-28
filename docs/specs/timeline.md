@@ -21,15 +21,15 @@ three heights driving the interaction."*
 
 ### Layout
 
-Fixed full-day view. 06:00–23:00 = 17 hours, **no scrolling**. The entire day fits on one screen
+Fixed full-day view. 00:00–23:59 = 24 hours, **no scrolling**. The entire day fits on one screen
 so the user always has temporal context without gesture overhead.
 
 | Constant | Value | Notes |
 |----------|-------|-------|
-| Day start | 06:00 | h = 6 |
-| Day end | 23:00 | h = 23 |
-| Total hours | 17 | |
-| Points per hour | `availableHeight / 17` | ~38.7pt on a 874pt device |
+| Day start | 00:00 | h = 0 |
+| Day end | 23:59 | h = 24 exclusive |
+| Total hours | 24 | |
+| Points per hour | `availableHeight / 24` | ~27.4pt on a 874pt device |
 | HOUR_X (label left) | 14pt | |
 | RAIL_X (spine x) | 62pt | |
 | TILE_LEFT | 88pt | event tiles start here |
@@ -37,7 +37,7 @@ so the user always has temporal context without gesture overhead.
 | Header height | ~138pt (incl. status bar) | computed from safe-area |
 | Capture bar height | ~74pt | 10 + 54 + 10 |
 
-> **Q1 revision**: Original plan said 60pt/hour (scrollable). The design uses ~38.7pt/hour with
+> **Q1 revision**: Original plan said 60pt/hour (scrollable). The design uses ~27.4pt/hour with
 > a fixed whole-day view. The fixed view is a deliberate ADHD/autism UX choice — "see your
 > entire day without scrolling."
 

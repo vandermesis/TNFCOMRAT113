@@ -33,7 +33,7 @@ extension BusyInterval {
         }
 
         // Morning carry-over: the tail of a midnight-spanning block
-        // e.g. sleep 23:00+8h → rawEnd=31 → morning portion [6, 7]
+        // e.g. sleep 23:00+8h → rawEnd=31 → morning portion [0, 7]
         if rawEnd > 24 {
             let morningEnd = min(rawEnd - 24, dayEnd)
             if morningEnd > dayStart {

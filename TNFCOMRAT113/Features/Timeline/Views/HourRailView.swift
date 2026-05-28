@@ -5,8 +5,6 @@ import SwiftUI
 struct HourRailView: View {
     let metrics: DayMetrics
 
-    private var hours: [Int] { Array(Int(metrics.dayStart)...Int(metrics.dayEnd)) }
-
     var body: some View {
         ZStack(alignment: .topLeading) {
             // Vertical spine
@@ -17,7 +15,7 @@ struct HourRailView: View {
                 .position(x: metrics.railX, y: metrics.size.height / 2)
 
             // Hour dots + labels
-            ForEach(hours, id: \.self) { h in
+            ForEach(metrics.hourMarks, id: \.self) { h in
                 let y = metrics.y(for: Double(h))
                 let isEven = h % 2 == 0
 

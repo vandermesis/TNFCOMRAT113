@@ -41,7 +41,11 @@ struct TimeGap: Sendable {
 }
 
 // Compute free-time gaps in a sorted event list.
-func computeGaps(events: [TimelineEvent], dayStart: Double = 6, dayEnd: Double = 23) -> [TimeGap] {
+func computeGaps(
+    events: [TimelineEvent],
+    dayStart: Double = Scheduling.dayStart,
+    dayEnd: Double = Scheduling.dayEnd
+) -> [TimeGap] {
     var gaps: [TimeGap] = []
     var cursor = dayStart
     for e in events.sorted(by: { $0.startHour < $1.startHour }) {

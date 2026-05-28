@@ -48,7 +48,7 @@ enum DebugSeedData {
     ] }
 
     private static var protectedBlocks: [ProtectedBlock] { [
-        // Sleep: 23:00 → 07:00 (midnight-spanning, 8h). Projects [22:00–23:00] + [06:00–07:00].
+        // Sleep: 23:00 → 07:00 (midnight-spanning, 8h). Projects [23:00–24:00] + [00:00–07:00].
         ProtectedBlock(type: .sleep,    title: "Sleep",    startMinuteOfDay: 23 * 60, durationMinutes: 8 * 60),
         // Recovery: 13:00 → 13:30
         ProtectedBlock(type: .recovery, title: "Wind-down buffer", startMinuteOfDay: 13 * 60, durationMinutes: 30),
