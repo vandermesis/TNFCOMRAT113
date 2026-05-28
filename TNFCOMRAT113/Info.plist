@@ -4,5 +4,12 @@
 <dict>
 	<key>UIBackgroundModes</key>
 	<array/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>AtkinsonHyperlegible-Regular.otf</string>
+		<string>AtkinsonHyperlegible-Bold.otf</string>
+		<string>AtkinsonHyperlegible-Italic.otf</string>
+		<string>AtkinsonHyperlegible-BoldItalic.otf</string>
+	</array>
 </dict>
 </plist>
