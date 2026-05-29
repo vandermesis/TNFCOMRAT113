@@ -20,8 +20,8 @@ enum EventHueName: String, CaseIterable, Sendable {
         case .plum:  return EventHue(ink: Color(hex: "#5d4259"), soft: Color(hex: "#e4d2e3"), mid: Color(hex: "#c79cc6"))
         case .mint:  return EventHue(ink: Color(hex: "#326253"), soft: Color(hex: "#cee8da"), mid: Color(hex: "#9fceb9"))
         case .ochre: return EventHue(ink: Color(hex: "#7c6924"), soft: Color(hex: "#efe2a3"), mid: Color(hex: "#dbc56e"))
-        case .coral: return EventHue(ink: Color(hex: "#9c4e35"), soft: Color(hex: "#f4cebf"), mid: Color(hex: "#e09a82"))
-        case .lilac: return EventHue(ink: Color(hex: "#4a4374"), soft: Color(hex: "#dad4ec"), mid: Color(hex: "#b3a8d8"))
+        case .coral: return EventHue(ink: Color(hex: "#9c4e35"), soft: Color(hex: "#ffdf85"), mid: Color(hex: "#ff5656"))
+        case .lilac: return EventHue(ink: Color(hex: "#4a4374"), soft: Color(hex: "#b0a9f8"), mid: Color(hex: "#ff9af2"))
         }
     }
 }

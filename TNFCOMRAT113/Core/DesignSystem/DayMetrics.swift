@@ -11,13 +11,13 @@ struct DayMetrics: Sendable {
     let dayStart: Double = Scheduling.dayStart
     let dayEnd:   Double = Scheduling.dayEnd
     var totalHours: Double { dayEnd - dayStart } // 24h
-    var hourMarks: [Int] { Array(Int(dayStart)..<Int(dayEnd)) }
+    var hourMarks: [Int] { Array(Int(dayStart)...Int(dayEnd)) }
 
     // Horizontal rails
-    let hourLabelX: CGFloat = 4   // left edge of hour label column
-    let railX:      CGFloat = 58  // spine / dot centre
-    let tileLeft:   CGFloat = 86  // event tile left edge
-    var tileRight:  CGFloat { size.width - 20 } // 20pt right margin
+    let hourLabelX: CGFloat = 16  // left edge of hour label column
+    let railX:      CGFloat = 66  // spine / gradient bar centre
+    let tileLeft:   CGFloat = 90  // event tile left edge
+    var tileRight:  CGFloat { size.width - 8 }
     var tileWidth:  CGFloat { tileRight - tileLeft }
     let tileGap:    CGFloat = 8
     let minimumSecondaryTileHeight: CGFloat = 22
@@ -40,10 +40,11 @@ struct DayMetrics: Sendable {
         Double(hour) + Double(minute) / 60.0
     }
 
-    // Display fractional hours as fixed-width 24-hour time, e.g. 9.5 -> 09:30.
+    // Display fractional hours as fixed-width 24-hour time, e.g. 9.5 -> "09:30".
+    // Hours > 23 wrap around midnight (e.g. 25.0 -> "01:00") for overnight windows.
     static func hourMinuteLabel(for hour: Double) -> String {
         let totalMinutes = Int((hour * 60).rounded())
-        let hours = totalMinutes / 60
+        let hours = (totalMinutes / 60) % 24
         let minutes = totalMinutes % 60
         return String(format: "%02d:%02d", hours, minutes)
     }

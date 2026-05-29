@@ -41,6 +41,7 @@ private struct TimelineContent: View {
             DayStackView(
                 events: viewModel.timelineEvents(from: events),
                 date: viewModel.selectedDate,
+                nowHour: viewModel.nowHour,
                 onCaptureTap: { showQuickAdd = true },
                 onJarTap: viewModel.toggleJar
             )
